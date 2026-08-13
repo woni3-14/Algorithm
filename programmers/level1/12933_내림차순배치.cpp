@@ -4,6 +4,8 @@
 #include <algorithm>
 using namespace std;
 
+// 정수를 내림차순으로 배치
+
 long long solution(long long n) {
     long long answer = 0;
     vector<int> v;
