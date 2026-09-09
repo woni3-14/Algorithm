@@ -19,7 +19,7 @@ vector<string> solution_n(int n, vector<int> arr1, vector<int> arr2) {
     return answer;
 } // 이거는 n이 상수로 정해져 있을 때 밖에 못 씀.
 
-vector<string> solution1(int n, vector<int> arr1, vector<int> arr2) {
+vector<string> solution_t(int n, vector<int> arr1, vector<int> arr2) {
     vector<string> answer;
     for(int i=0;i<n;i++){
         vector<bool> b1(n),b2(n);
@@ -79,7 +79,6 @@ vector<string> solution2(int n, vector<int> arr1, vector<int> arr2) {
     }
     return answer;
 }
-
 // 위 두 풀이 다 그냥 >>로 하나씩 밀어버렸네. j를 안 쓰고, 난 j로 민 거고.
 
 int main(){
