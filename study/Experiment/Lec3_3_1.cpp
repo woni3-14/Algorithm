@@ -2,7 +2,7 @@
 #include <vector>
 using namespace std;
 
-void MakeHeap(vector<int> &list,int Root, int LastNode){
+void Heapify(vector<int> &list,int Root, int LastNode){
     int Parent, LeftSon, RightSon, Son, RootValue;
     Parent=Root;
     RootValue=list[Root];
@@ -23,9 +23,15 @@ void MakeHeap(vector<int> &list,int Root, int LastNode){
     list[Parent]=RootValue;
 }
 
+void MakeHeap(vector<int> &list){
+    int LastNode=list.size()-1;
+    for(int Root=(LastNode-1)/2;Root>=0;Root--)
+        Heapify(list,Root,LastNode);
+}
+
 int main(){
     vector<int> A={4,1,3,2,16,9,10,14,8,7};
-    MakeHeap(A,5,A.size());
+    MakeHeap(A);
     for(const int& v: A)
         cout<<v<<" ";
     cout<<endl;
