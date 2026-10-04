@@ -6,7 +6,7 @@ void Merge(vector<int> &list, int Left, int Mid, int Right);
 void merge_interative(vector<int> &list){
     int left,right,mid;
     int n=list.size();
-    for(int i=1;i<n;i*=2){ // i: 1, 2, 4, 8
+    for(int i=1;i<n;i*=2){ 
         left=0;
         while(left<n){
             right=left+2*i-1;
@@ -14,7 +14,7 @@ void merge_interative(vector<int> &list){
             mid=left+i-1;
             if(mid<n) Merge(list,left,mid,right);
             left=right+1;
-        }
+        } // 과제의 1-based 인덱스를 vector의 0-based 인덱스로 변경
     }
 }
 

@@ -17,6 +17,10 @@ void FindMinMax(const vector<int> &list, int n, int *Minimum, int *Maximum){
         if(Small<*Minimum) *Minimum=Small;
         if(Large>*Maximum) *Maximum=Large;
     }
+    if(n%2==0){
+        if(list[n-1]<*Minimum) *Minimum=list[n-1];
+        if(list[n-1]>*Maximum) *Maximum=list[n-1];
+    } // n이 짝수일 때 남은 마지막 원소 검사
 }
 
 int main(){
