@@ -2,13 +2,13 @@
 using namespace std;
 
 struct node{
-    struct node *l;
+    node *l;
     int key;
-    struct node *r;
+    node *r;
 };
 
-struct node* TreeInit(){
-    struct node *head;
+node* TreeInit(){
+    node *head;
     head=new node();
     head->l=NULL;
     head->r=NULL;
@@ -16,59 +16,55 @@ struct node* TreeInit(){
     return head;
 }
 
-/* 
-입력: 
-    head - 이진 탐색 트리 헤드 포인터
-    xkey - 탐색 키
-출력: 
-    노드 포인터
-*/
-struct node* TreeSearch(struct node* head, int xkey){
-    struct node *t;
-    t=head->r;
+void TreeInsert(node *head,int xkey){
+    node *p, *t;
+    p=head; t=p->r; 
+    while(t!=NULL){ 
+        p=t;
+        if(xkey==t->key) return; 
+        else if(xkey<t->key) t=t->l;
+        else t=t->r;
+    }
+    t=new node(); 
+    t->key=xkey; t->l=NULL; t->r=NULL; 
+    if (p==head || xkey>p->key) p->r = t; // p가 head일 때 예외 처리 추가, 참고로 처음 넣는 키라 이건 p->right로 확인X
+    else p->l = t;
+}
+
+node* TreeSearch(node* head, int xkey){
+    node *t=head->r;
     while(t!=NULL){
-        if(xkey==t->key) return t; // 키 발견
-        if(xkey<t->key) t=t->l; // 더 작으면 왼쪽으로
-        if(xkey>t->key) t=t->r; // 더 크면 오른쪽으로
+        if(xkey==t->key) return t; 
+        if(xkey<t->key) t=t->l; 
+        else t=t->r; 
     }
     return NULL;
 }
 
-void TreeInsert(struct node *head,int xkey){
-    struct node *p, *t;
-    p=head; t=p->r; // head 오른쪽부터 찾음
-    while(t!=NULL){ // 삽입할 위치(부모 노드 p) 찾기
-        p=t;
-        if(xkey==t->key) return; // 동일한 키 값 존재 시, 삽입X 그냥 복귀
-        else if(xkey<t->key) t=t->l;
-        else t=t->r;
-    }
-    t=new node(); // 삽입할 노드 생성.
-    t->key=xkey; t->l=NULL; t->r=NULL; // 키 값과 링크 지정
-    if(xkey<p->key) p->l=t; // 부모 노드 키값과 비교 후 왼쪽 또는 오른쪽에 삽입
-    else p->r=t;
-}
-
-void TreeDel(struct node *head, int xkey){
+void TreeDel(node *head, int xkey){
     struct node *p, *c, *t, *x;
     p=head; x=head->r;
-    x=TreeSearch(x,xkey); // 삭제할 키 탐색
+    while(x!=NULL){
+        if(xkey==x->key) break; 
+        p=x;
+        if(xkey<x->key) x=x->l;
+        else x=x->r; 
+    } // 삭제할 키 탐색
     if(x==NULL) return;
     else t=x;
     
-    if(t->r==NULL) x=t->l; // 1) 오른쪽 자식이 없는 경우
-    else if(t->r->l==NULL){ // 2) 오른쪽 자식의 왼쪽 자식이 없는 경우
+    if(t->r==NULL) x=t->l;
+    else if(t->r->l==NULL){ 
         x=t->r; x->l=t->l;
     }
-    else{ // 3) 나머지 경우
+    else{ 
         c=x->r;
-        while(c->l->l!=NULL) c= c->l; // 오른쪽 부분Tree에서 가장 작은 키 찾기
-        x=c->l; x->l=x->r;
+        while(c->l->l!=NULL) c= c->l; 
+        x=c->l; c->l = x->r;
         x->l=t->l; x->r=t->r;
     }
+    // 부모의 링크 확인해서 링크 연결
+    if (p==head || p->r==t) p->r=x;
+    else p->l=x;
     delete t;
-
-    if(xkey<p->key) p->l=x;
-    else p->r=x;
 }
-
