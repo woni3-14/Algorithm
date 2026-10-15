@@ -3,6 +3,16 @@
 #include <string>
 using namespace std;
 
+void ComputeSP(string P,vector<int> SP){
+    SP[0]=-1;
+    int k=-1; // k는 인덱스
+    for(int i=1;i<P.size();i++){
+        while(k>=0 && P[k+1]!=P[i]) k=SP[k]; // k+1의 인덱스와 비교. 넣는 값은 k 인덱스에서 찾음.
+        if(P[k+1]==P[i]) k++; // 비교는 k가 가르키는 앞 칸과
+        SP[i]=k;
+    }
+} // SP[i]=LPS[i]-1
+
 vector<int> buildLPS(const string& p) {
     int m = p.size();
     vector<int> lps(m, 0);
